@@ -34,7 +34,7 @@ header{
     color: #f5f2ec;
     text-decoration: none;
     font-weight: 700;
-    font-size: 34px;
+    font-size: clamp(24px, 4vw, 34px);
     letter-spacing: 2px;
 }
 
@@ -50,7 +50,7 @@ nav{
 nav a, .cart{
     color: #cfcac0;
     text-decoration: none;
-    font-size: 20px;
+    font-size: clamp(16px, 3vw, 20px);
     transition: color 0.2s;
 }
 
@@ -65,13 +65,13 @@ nav a:hover, .cart:hover{
 
 .intro h1{
     margin: 0 0 10px;
-    font-size: 36px;
+    font-size: clamp(24px, 5vw, 36px);
     letter-spacing: 1px;
 }
 
 .intro p{
     color: #a8a49b;
-    font-size: 18px;
+    font-size: clamp(15px, 2.5vw, 18px);
     margin: 0;
 }
 
@@ -97,14 +97,14 @@ nav a:hover, .cart:hover{
 
 .sidebar h2{
     margin: 0 0 10px;
-    font-size: 20px;
+    font-size: clamp(18px, 3.5vw, 20px);
     letter-spacing: 1px;
     color: #f5f2ec;
 }
 
 .sidebar a{
     text-decoration: none;
-    font-size: 18px;
+    font-size: clamp(16px, 3vw, 18px);
     color: #cfcac0;
     padding: 8px 10px;
     border-radius: 8px;
@@ -118,7 +118,7 @@ nav a:hover, .cart:hover{
 
 .products{
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 20px;
 }
 
@@ -127,7 +127,7 @@ nav a:hover, .cart:hover{
     border: 1px solid #343c52;
     border-radius: 14px;
     padding: 28px;
-    min-width: 350px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -143,7 +143,7 @@ nav a:hover, .cart:hover{
 
 .product-card h3{
     margin: 0;
-    font-size: 21px;
+    font-size: clamp(18px, 3vw, 21px);
     color: #f5f2ec;
 }
 
@@ -162,7 +162,7 @@ nav a:hover, .cart:hover{
 }
 
 .product-buy strong{
-    font-size: 22px;
+    font-size: clamp(20px, 4vw, 22px);
     color: #f0b642;
 }
 
@@ -171,7 +171,7 @@ button{
     background: linear-gradient(135deg, #d94f5c, #b23a48);
     color: white;
     font-weight: 600;
-    font-size: 16px;
+    font-size: clamp(16px, 3vw, 18px);
     border: none;
     padding: 10px 22px;
     cursor: pointer;
@@ -190,7 +190,14 @@ button:hover{
 }
 
 img{
+    max-width: 100%;
+    height: auto;
+}
+
+.product-img img{
+    width: 100%;
     height: 150px;
+    object-fit: cover;
 }
 
 footer{
@@ -204,5 +211,47 @@ footer p{
     margin: 0;
 }
     
+@media (max-width: 900px){
+    .catalog{
+        grid-template-columns: 1fr;
+    }
 
+    .sidebar{
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sidebar h2{
+        width: 100%;
+        text-align: center;
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 640px){
+    .header-inner{
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    nav{
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .intro{
+        padding: 28px 0;
+    }
+
+    .product-card{
+        padding: 18px;
+    }
+
+    button{
+        min-height: 44px;
+    }
+}
     
